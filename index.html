@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Self-Improvement Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Clean iOS/Apple Notes-inspired dark styling and touch polish */
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-10">
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-30 glass-nav border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">2027 Planner</h1>
+        </div>
+        <p class="text-xs text-slate-400">Phase 1 · ~2,800 kcal · Mon/Thu/Fri/Sun Gym</p>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav aria-label="Primary sections" class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button data-tab="schedule" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Schedule</button>
+        <button data-tab="meals" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Meals</button>
+        <button data-tab="revision" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Revision</button>
+        <button data-tab="gym" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Gym</button>
+        <button data-tab="gear" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Gear &amp; Notes</button>
+      </nav>
+
+      <!-- Live / Preview Time Badge -->
+      <button id="previewTimeBtn" type="button" title="Toggle time preview mode"
+        class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-xs font-medium text-slate-200 transition shrink-0">
+        <span id="clockLabel">Live</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Toast / Status Banner -->
+    <div id="toast" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 px-3.5 py-2.5 text-xs font-medium flex items-center justify-between">
+      <span id="toastText">Saved</span>
+      <button id="toastClose" class="text-emerald-300 hover:text-white ml-3">✕</button>
+    </div>
+
+    <!-- 1. SCHEDULE TAB -->
+    <section id="tab-schedule" class="tab-panel space-y-3">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold text-white">DAILY WEEKDAY PLAN (2027)</h2>
+            <p class="text-xs text-slate-400">Live Now/Next tracking with optional preview scrubber</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium" id="nowSummary">NOW: --:--</span>
+          </div>
+        </div>
+
+        <!-- Preview Time Controls (shown when preview mode is active) -->
+        <div id="previewControls" class="hidden mb-4 p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-medium">Preview Time of Day</span>
+            <span id="previewTimeReadout" class="font-mono text-emerald-400">17:10</span>
+          </div>
+          <input id="previewSlider" type="range" min="0" max="1439" value="1030" class="w-full accent-emerald-400 cursor-pointer" />
+          <div class="flex flex-wrap gap-1.5">
+            <button data-preset="410" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">06:50 Wake</button>
+            <button data-preset="470" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">07:50 School</button>
+            <button data-preset="970" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">16:10 Reset</button>
+            <button data-preset="1030" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">17:10 Revision</button>
+            <button data-preset="1140" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">19:00 Gym</button>
+            <button data-preset="1315" class="preset-btn px-2 py-1 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:bg-slate-700">21:55 Sleep</button>
+          </div>
+        </div>
+
+        <div id="scheduleList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 2. MEALS TAB -->
+    <section id="tab-meals" class="tab-panel hidden space-y-3">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-white">2027 PHASE 1 — 7-DAY MEAL PLAN</h2>
+            <p class="text-xs text-slate-400">~2,800 kcal/day · Check off meals as you hit them</p>
+          </div>
+          <span id="mealProgressBadge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs font-medium text-emerald-300">0/6 done</span>
+        </div>
+
+        <!-- Day Selector Pills -->
+        <div id="mealDayPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Meal Cards -->
+        <div id="mealCards" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 3. REVISION TAB -->
+    <section id="tab-revision" class="tab-panel hidden space-y-3">
+      <!-- Rule Banner -->
+      <div class="rounded-2xl bg-indigo-500/10 border border-indigo-400/30 p-4">
+        <p class="text-xs uppercase tracking-wider font-semibold text-indigo-300 mb-1">Revision Rule (16:15 - 18:15)</p>
+        <p class="text-sm font-medium text-white">50 min active recall &rarr; 10 min break &rarr; 50 min active recall (no passive rereading)</p>
+      </div>
+
+      <!-- Active Recall Timer -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Active Recall Timer</h3>
+            <p id="timerModeLabel" class="text-xs text-slate-400">50-minute focus block</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="modeFocusBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">50m Focus</button>
+            <button id="modeBreakBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">10m Break</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2">
+          <div id="timerDisplay" class="text-5xl font-bold tracking-tight font-mono text-white">50:00</div>
+          <div class="flex items-center gap-2">
+            <button id="timerStartBtn" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-semibold text-sm transition">Start</button>
+            <button id="timerPauseBtn" type="button" class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-sm transition">Pause</button>
+            <button id="timerResetBtn" type="button" class="px-4 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-sm transition">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revision Day Schedule -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+        <h3 class="text-sm font-semibold text-white">2027 DAILY 2-HOUR REVISION PLAN</h3>
+        <div id="revisionDayPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="revisionBlocks" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 4. GYM TAB -->
+    <section id="tab-gym" class="tab-panel hidden space-y-3">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-white">2027 4-DAY GYM PLAN (Mon / Thu / Fri / Sun)</h2>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">18:15–19:30</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Goal: Controlled reps, add a little weight or 1 extra rep each week. Rest: 2 mins on big lifts, 60-90s on arms/isolation.
+        </p>
+      </div>
+
+      <div id="gymDaysContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. GEAR & NOTES TAB -->
+    <section id="tab-gear" class="tab-panel hidden space-y-3">
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Gear, Supplements &amp; Basket Watch-Outs</h2>
+            <p class="text-xs text-slate-400">Quick reference from your Amazon UK checks</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copyAllBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-semibold transition">Copy All</button>
+            <button id="resetChecksBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">Reset Checks</button>
+          </div>
+        </div>
+
+        <div id="gearList" class="space-y-2"></div>
+      </div>
+
+      <!-- Safety & GP Reminders -->
+      <div class="rounded-2xl bg-amber-500/10 border border-amber-400/30 p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-amber-200">Calm &amp; Safety Reminders</h3>
+        <ul class="text-xs text-amber-100/90 space-y-1.5 list-disc pl-4">
+          <li><strong>Vitamin D3 &amp; Zinc:</strong> Double-check high-strength daily doses (e.g., 4,000 IU D3, 25 mg Zinc) with a GP or pharmacist before long-term daily use.</li>
+          <li><strong>Minoxidil &amp; Dermaroller:</strong> Hold off unless cleared by a doctor/GP; avoid microneedling over irritated or broken skin.</li>
+          <li><strong>Skin Barrier:</strong> Introduce actives slowly; don&apos;t over-strip with multiple cleansers at once.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile sections" class="md:hidden fixed bottom-0 inset-x-0 z-30 glass-nav border-t border-slate-800/90">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 py-1.5">
+      <button data-tab="mobile-schedule" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+        <span>🕒</span>
+        <span>Schedule</span>
+      </button>
+      <button data-tab="mobile-meals" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+        <span>🥗</span>
+        <span>Meals</span>
+      </button>
+      <button data-tab="mobile-revision" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+        <span>📚</span>
+        <span>Revision</span>
+      </button>
+      <button data-tab="mobile-gym" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+        <span>🏋️</span>
+        <span>Gym</span>
+      </button>
+      <button data-tab="mobile-gear" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+        <span>🧴</span>
+        <span>Gear</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'planner_2027_state_v1';
+
+      // Exact schedule blocks from user's pasted plan
+      const SCHEDULE_BLOCKS = [
+        { id: 's1', start: '06:45', end: '06:55', label: 'Wake up & shower (10 min)' },
+        { id: 's2', start: '06:55', end: '07:15', label: 'Get ready for school: dress, hair, pack bag (20 min)' },
+        { id: 's3', start: '07:15', end: '07:30', label: 'Breakfast (15 min)' },
+        { id: 's4', start: '07:30', end: '07:35', label: 'Brush teeth (5 min)' },
+        { id: 's5', start: '07:35', end: '07:45', label: 'Tidy room & final check (10 min)' },
+        { id: 's6', start: '07:45', end: '07:46', label: 'Leave the house for the bus', exactOnly: true },
+        { id: 's7', start: '07:45', end: '16:00', label: 'School & commute' },
+        { id: 's8', start: '16:00', end: '16:15', label: 'Reset & snack (15 min)' },
+        { id: 's9', start: '16:15', end: '18:15', label: 'Revision (2 hours - two 50-min blocks + breaks)' },
+        { id: 's10', start: '18:15', end: '19:30', label: 'Gym, incl. travel/warm-up (1 hr 15 min)' },
+        { id: 's11', start: '19:30', end: '20:30', label: 'Dinner & shower/reset (60 min)' },
+        { id: 's12', start: '20:30', end: '21:15', label: 'Rest & wind-down (45 min)' },
+        { id: 's13', start: '21:15', end: '21:45', label: 'Lights out prep, screens off (30 min)' },
+        { id: 's14', start: '21:45', end: '06:45', label: 'Sleep (9 hours)', overnight: true }
+      ];
+
+      // Exact 7-day meal plan (~2,800 kcal/day)
+      const MEAL_PLAN = {
+        Mon: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Protein bar' },
+          { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
+          { slot: 'Snack', text: 'Trail Mix' },
+          { slot: '19:30 Dinner', text: 'Chicken thighs, rice, olive oil, veg' },
+          { slot: '20:45 Top-Up', text: 'Whole milk + banana' }
+        ],
+        Tue: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Protein bar' },
+          { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
+          { slot: '16:00 Snack', text: 'Granola' },
+          { slot: '19:30 Dinner', text: 'Beef mince pasta (tomato sauce + cheese)' },
+          { slot: '20:45 Top-Up', text: 'Banana + glass of milk' }
+        ],
+        Wed: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Protein bar' },
+          { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
+          { slot: '16:00 Snack', text: 'Avocado' },
+          { slot: '19:30 Dinner', text: 'Salmon (or fish fillets), roast potatoes, buttered veg' },
+          { slot: '20:45 Top-Up', text: 'Protein cereal / Cereal bowl with milk' }
+        ],
+        Thu: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Protein bar' },
+          { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
+          { slot: '16:00 Snack', text: 'Crackers & cheese' },
+          { slot: '19:30 Dinner', text: 'Burrito bowl (beans, rice, cheese)' },
+          { slot: '20:45 Top-Up', text: 'Whole milk + biscuits' }
+        ],
+        Fri: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Protein bar' },
+          { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
+          { slot: '16:00 Snack', text: 'Toast with honey + fruit' },
+          { slot: '19:30 Dinner', text: 'Homemade/takeaway pizza or burger & chips (keep it balanced with protein)' },
+          { slot: '20:45 Top-Up', text: 'Glass of milk (if still under target)' }
+        ],
+        Sat: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Snack' },
+          { slot: 'Lunch', text: 'Equivalent lunch (flex evening top-up if light/heavy)' },
+          { slot: 'Afternoon Snack', text: 'Crackers + cheese + fruit' },
+          { slot: 'Dinner', text: 'Steak/chicken, jacket potato with butter & sour cream, veg' },
+          { slot: 'Evening Top-Up', text: 'Milk + oat/PB smoothie' }
+        ],
+        Sun: [
+          { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
+          { slot: 'Snack', text: 'Snack' },
+          { slot: 'Lunch', text: 'Equivalent lunch (flex evening top-up if light/heavy)' },
+          { slot: 'Afternoon Snack', text: 'Toast with jam + yogurt' },
+          { slot: 'Dinner', text: 'Roast dinner (meat/veg roast, potatoes, gravy, Yorkshire pudding)' },
+          { slot: 'Evening Top-Up', text: 'Whole milk + banana' }
+        ]
+      };
+
+      // Revision plan
+      const REVISION_PLAN = {
+        Mon: {
+          title: 'Monday (Maths + Construction)',
+          blocks: [
+            { time: '16:15-17:05', subject: 'Maths', detail: 'Past paper questions / weak topic' },
+            { time: '17:15-18:05', subject: 'Construction', detail: 'Key terms, regs, exam questions' }
+          ]
+        },
+        Tue: {
+          title: 'Tuesday (English + Physics)',
+          blocks: [
+            { time: '16:15-17:05', subject: 'English Lit/Lang', detail: 'Quotes, essay plan, or timed extract' },
+            { time: '17:15-18:05', subject: 'Physics', detail: 'Equation sheet recall + calculations' }
+          ]
+        },
+        Wed: {
+          title: 'Wednesday (Maths + History)',
+          blocks: [
+            { time: '16:15-17:05', subject: 'Maths', detail: 'Mixed Grade 4-5 problem set' },
+            { time: '17:15-18:05', subject: 'History', detail: 'Timelines, flashcards, essay paragraphs' }
+          ]
+        },
+        Thu: {
+          title: 'Thursday (English + Geography)',
+          blocks: [
+            { time: '16:15-17:05', subject: 'English Lit/Lang', detail: 'Alternate Lit/Lang from Tuesday' },
+            { time: '17:15-18:05', subject: 'Geography', detail: 'Case study facts + past questions' }
+          ]
+        },
+        Fri: {
+          title: 'Friday (Sciences + Sport Studies / Catch-up)',
+          blocks: [
+            { time: '16:15-17:05', subject: 'Bio/Chem', detail: 'Alternate weeks: focus on Grade 4 core topics & practicals' },
+            { time: '17:15-18:05', subject: 'Sport Studies', detail: 'Or finish any missed Maths/English' }
+          ]
+        },
+        Weekend: {
+          title: 'Weekend Optional (30-60 min max)',
+          blocks: [
+            { time: 'Sunday', subject: 'Maths + Flashcards', detail: '1x Maths mini-set + quick deck review of weak cards' }
+          ]
+        }
+      };
+
+      // 4-day gym plan (Mon / Thu / Fri / Sun) + rest days
+      const GYM_DAYS = [
+        {
+          id: 'mon',
+          day: 'MONDAY',
+          focus: 'Legs (Quads, Hamstrings & Glutes)',
+          rest: false,
+          exercises: [
+            { id: 'm1', name: 'Barbell Squat (in rig) OR Leg Press', sets: 3, target: '8-10 reps' },
+            { id: 'm2', name: 'Dumbbell Romanian Deadlift (RDL)', sets: 3, target: '8-10 reps' },
+            { id: 'm3', name: 'Seated Leg Extension (machine)', sets: 3, target: '10-12 reps' },
+            { id: 'm4', name: 'Hamstring Curl (machine)', sets: 3, target: '10-12 reps' },
+            { id: 'm5', name: 'Calf Raises (standing w/ DBs or leg press)', sets: 3, target: '12-15 reps' }
+          ]
+        },
+        { id: 'tue', day: 'TUESDAY', focus: 'Rest Day (light walk, hit calories)', rest: true, exercises: [] },
+        { id: 'wed', day: 'WEDNESDAY', focus: 'Rest Day (stretch, revision focus, hit calories)', rest: true, exercises: [] },
+        {
+          id: 'thu',
+          day: 'THURSDAY',
+          focus: 'Back (Width, Thickness & Lower Back)',
+          rest: false,
+          exercises: [
+            { id: 't1', name: 'Lat Pulldown (cable machine) OR Assisted Pull-Ups', sets: 3, target: '8-10 reps' },
+            { id: 't2', name: 'Seated Cable Row OR Single-Arm Dumbbell Row', sets: 3, target: '8-10 reps' },
+            { id: 't3', name: 'Back Extension (hyperextension bench)', sets: 3, target: '10-12 reps' },
+            { id: 't4', name: 'Dumbbell Shrugs (or Face Pulls on cable)', sets: 3, target: '12-15 reps' }
+          ]
+        },
+        {
+          id: 'fri',
+          day: 'FRIDAY',
+          focus: 'Arms (Biceps, Triceps & Forearms)',
+          rest: false,
+          exercises: [
+            { id: 'f1', name: 'Preacher Curl (preacher bench w/ EZ bar or DB)', sets: 3, target: '10-12 reps' },
+            { id: 'f2', name: 'Cable Tricep Rope Pushdown', sets: 3, target: '10-12 reps' },
+            { id: 'f3', name: 'Dumbbell Hammer Curls', sets: 3, target: '10-12 reps' },
+            { id: 'f4', name: 'Overhead Tricep Extension (cable or DB)', sets: 3, target: '10-12 reps' },
+            { id: 'f5', name: 'Optional Finisher: Incline DB Curls', sets: 2, target: '10-12 reps' }
+          ]
+        },
+        { id: 'sat', day: 'SATURDAY', focus: 'Rest Day (recovery, hit calories)', rest: true, exercises: [] },
+        {
+          id: 'sun',
+          day: 'SUNDAY',
+          focus: 'Chest, Shoulders & Core ("Body")',
+          rest: false,
+          exercises: [
+            { id: 'u1', name: 'Dumbbell or Machine Chest Press', sets: 3, target: '8-10 reps' },
+            { id: 'u2', name: 'Incline Dumbbell Press (adjustable bench)', sets: 3, target: '8-10 reps' },
+            { id: 'u3', name: 'Seated Dumbbell Shoulder Press', sets: 3, target: '8-10 reps' },
+            { id: 'u4', name: 'Dumbbell Lateral Raises', sets: 3, target: '12-15 reps' },
+            { id: 'u5', name: 'Cable/Rope Crunches OR Plank', sets: 3, target: '12-15 reps (or 45s hold)' }
+          ]
+        }
+      ];
+
+      const GEAR_ITEMS = [
+        { id: 'g1', name: 'CeraVe Moisturising Cream (454g)', tag: 'Keep · Thin layer', note: 'Rich cream; great value—use lightly on face or for dry patches/body.' },
+        { id: 'g2', name: 'Sularpek 9-Pack Eyebrow Razors', tag: 'Keep', note: 'Tidy stray hairs & between brows without over-shaping.' },
+        { id: 'g3', name: 'CeraVe Blemish Control Cleanser (236ml)', tag: 'Keep · 3-4x/wk', note: 'Salicylic acid for clogged pores; skip duplicate clay cleanser to protect barrier.' },
+        { id: 'g4', name: 'Neutrogena Norwegian Formula SPF 20 Lip Balm', tag: 'Keep', note: 'Daytime lip care; consider a separate facial SPF 30/50.' },
+        { id: 'g5', name: 'Bulk Pure Whey Protein (Vanilla, 1kg)', tag: 'Keep', note: 'Easy daily protein anchor at breakfast.' },
+        { id: 'g6', name: 'Nutrition Geeks Omega-3', tag: 'Keep', note: 'Supports focus, brain health, and joint recovery.' },
+        { id: 'g7', name: 'Nutrition Geeks Magnesium Glycinate', tag: 'Keep · Evening', note: 'Helps wind-down, muscle recovery, and sleep quality.' },
+        { id: 'g8', name: 'Vitamin D3 4000 IU + K2 & Zinc 25mg', tag: 'GP Check', note: 'High-strength daily doses—confirm with a GP/pharmacist first.' },
+        { id: 'g9', name: 'Sons Minoxidil 5% + Dermaroller', tag: 'Hold', note: 'Hold off unless cleared by a doctor/GP; avoid needling over irritation.' }
+      ];
+
+      const DEFAULT_STATE = {
+        activeTab: 'schedule',
+        mealDay: 'Mon',
+        revisionDay: 'Mon',
+        previewMode: false,
+        previewMinutes: 1030, // 17:10
+        checkedMeals: {},
+        gymSets: {},
+        gymWeights: {},
+        checkedGear: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast('Could not save to storage');
+        }
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      document.getElementById('toastClose').addEventListener('click', () => {
+        document.getElementById('toast').classList.add('hidden');
+      });
+
+      // Time helpers
+      function toMinutes(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function formatMinutes(mins) {
+        const m = ((mins % 1440) + 1440) % 1440;
+        const hh = String(Math.floor(m / 60)).padStart(2, '0');
+        const mm = String(m % 60).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function getCurrentMinutes() {
+        if (state.previewMode) return Number(state.previewMinutes);
+        const now = new Date();
+        return now.getHours() * 60 + now.getMinutes();
+      }
+
+      // Tabs
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        saveState();
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${tab}`);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.className = active
+            ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-400 text-slate-950 transition'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition';
+        });
+
+        document.querySelectorAll('.m-tab-btn').forEach((btn) => {
+          const key = btn.dataset.tab.replace('mobile-', '');
+          const active = key === tab;
+          btn.className = active
+            ? 'm-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-400/15 text-emerald-300 transition'
+            : 'm-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium text-slate-400 hover:text-slate-200 transition';
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('.m-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab.replace('mobile-', '')));
+      });
+
+      // Schedule rendering
+      function renderSchedule() {
+        const mins = getCurrentMinutes();
+        const clockLabel = document.getElementById('clockLabel');
+        const previewControls = document.getElementById('previewControls');
+        const previewSlider = document.getElementById('previewSlider');
+        const previewTimeReadout = document.getElementById('previewTimeReadout');
+
+        if (state.previewMode) {
+          clockLabel.textContent = `Preview ${formatMinutes(mins)}`;
+          previewControls.classList.remove('hidden');
+          previewSlider.value = mins;
+          previewTimeReadout.textContent = formatMinutes(mins);
+        } else {
+          clockLabel.textContent = `Live ${formatMinutes(mins)}`;
+          previewControls.classList.add('hidden');
+        }
+
+        let currentIndex = -1;
+        SCHEDULE_BLOCKS.forEach((b, idx) => {
+          if (b.exactOnly) return;
+          const s = toMinutes(b.start);
+          const e = toMinutes(b.end);
+          if (b.overnight) {
+            if (mins >= s || mins < e) currentIndex = idx;
+          } else if (mins >= s && mins < e) {
+            currentIndex = idx;
+          }
+        });
+
+        const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % SCHEDULE_BLOCKS.length : 0;
+        const nowSummary = document.getElementById('nowSummary');
+        nowSummary.textContent = currentIndex >= 0
+          ? `NOW: ${SCHEDULE_BLOCKS[currentIndex].start}`
+          : `NEXT: ${SCHEDULE_BLOCKS[nextIndex].start}`;
+
+        const list = document.getElementById('scheduleList');
+        list.innerHTML = SCHEDULE_BLOCKS.map((b, idx) => {
+          const isNow = idx === currentIndex;
+          const isNext = !isNow && idx === nextIndex;
+          const timeText = b.exactOnly ? `${b.start}        ` : `${b.start} - ${b.end}`;
+          const cardClass = isNow
+            ? 'bg-emerald-500/15 border-emerald-400/50 text-white'
+            : isNext
+            ? 'bg-slate-800/80 border-slate-600 text-slate-100'
+            : 'bg-slate-950/60 border-slate-800/90 text-slate-300';
+
+          const badge = isNow
+            ? '<span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[10px] font-bold uppercase">Now</span>'
+            : isNext
+            ? '<span class="px-2 py-0.5 rounded-md bg-slate-700 text-slate-200 text-[10px] font-semibold uppercase">Next</span>'
+            : '';
+
+          return `
+            <div class="flex items-start sm:items-center justify-between gap-3 p-3 rounded-xl border ${cardClass}">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+                <span class="font-mono text-xs font-semibold text-emerald-300 shrink-0">${timeText}</span>
+                <span class="text-sm leading-snug">${b.label}</span>
+              </div>
+              <div class="shrink-0">${badge}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('previewTimeBtn').addEventListener('click', () => {
+        state.previewMode = !state.previewMode;
+        saveState();
+        renderSchedule();
+      });
+
+      document.getElementById('previewSlider').addEventListener('input', (e) => {
+        state.previewMinutes = Number(e.target.value);
+        saveState();
+        renderSchedule();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.previewMinutes = Number(btn.dataset.preset);
+          saveState();
+          renderSchedule();
+        });
+      });
+
+      // Meals rendering
+      function renderMeals() {
+        const days = Object.keys(MEAL_PLAN);
+        const pills = document.getElementById('mealDayPills');
+        pills.innerHTML = days.map((d) => {
+          const active = d === state.mealDay;
+          return `
+            <button data-mday="${d}" class="mday-btn px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition ${
+              active ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">${d}</button>
+          `;
+        }).join('');
+
+        pills.querySelectorAll('.mday-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mealDay = btn.dataset.mday;
+            saveState();
+            renderMeals();
+          });
+        });
+
+        const meals = MEAL_PLAN[state.mealDay] || [];
+        let doneCount = 0;
+
+        const cards = document.getElementById('mealCards');
+        cards.innerHTML = meals.map((m, idx) => {
+          const key = `${state.mealDay}_${idx}`;
+          const checked = Boolean(state.checkedMeals[key]);
+          if (checked) doneCount++;
+          return `
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
+              checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+            }">
+              <input type="checkbox" data-mkey="${key}" ${checked ? 'checked' : ''}
+                class="meal-check mt-0.5 w-5 h-5 rounded accent-emerald-400 shrink-0 cursor-pointer" />
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-emerald-300">${m.slot}</div>
+                <div class="text-sm text-slate-200 ${checked ? 'line-through text-slate-400' : ''}">${m.text}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        document.getElementById('mealProgressBadge').textContent = `${doneCount}/${meals.length} done`;
+
+        cards.querySelectorAll('.meal-check').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.checkedMeals[cb.dataset.mkey] = cb.checked;
+            saveState();
+            renderMeals();
+          });
+        });
+      }
+
+      // Revision rendering & timer
+      function renderRevision() {
+        const keys = Object.keys(REVISION_PLAN);
+        const pills = document.getElementById('revisionDayPills');
+        pills.innerHTML = keys.map((k) => {
+          const active = k === state.revisionDay;
+          return `
+            <button data-rday="${k}" class="rday-btn px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition ${
+              active ? 'bg-indigo-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }">${k}</button>
+          `;
+        }).join('');
+
+        pills.querySelectorAll('.rday-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.revisionDay = btn.dataset.rday;
+            saveState();
+            renderRevision();
+          });
+        });
+
+        const dayPlan = REVISION_PLAN[state.revisionDay];
+        const container = document.getElementById('revisionBlocks');
+        container.innerHTML = `
+          <div class="text-xs font-semibold text-indigo-300">${dayPlan.title}</div>
+          ${dayPlan.blocks.map((b) => `
+            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div>
+                <div class="text-sm font-semibold text-white">${b.subject}</div>
+                <div class="text-xs text-slate-400">${b.detail}</div>
+              </div>
+              <span class="font-mono text-xs text-indigo-300 shrink-0">${b.time}</span>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      let timerMode = 'focus'; // 'focus' | 'break'
+      let remainingSeconds = 50 * 60;
+      let timerInterval = null;
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        document.getElementById('timerDisplay').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('timerModeLabel').textContent =
+          timerMode === 'focus' ? '50-minute active recall block' : '10-minute reset break';
+
+        const focusBtn = document.getElementById('modeFocusBtn');
+        const breakBtn = document.getElementById('modeBreakBtn');
+        focusBtn.className = timerMode === 'focus'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-400 text-slate-950'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+        breakBtn.className = timerMode === 'break'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-400 text-slate-950'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      }
+
+      function playAlertTone() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close();
+          }, 450);
+        } catch {
+          // Audio blocked; visual toast still triggers
+        }
+      }
+
+      document.getElementById('modeFocusBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerMode = 'focus';
+        remainingSeconds = 50 * 60;
+        updateTimerDisplay();
+      });
+
+      document.getElementById('modeBreakBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerMode = 'break';
+        remainingSeconds = 10 * 60;
+        updateTimerDisplay();
+      });
+
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            playAlertTone();
+            showToast(timerMode === 'focus' ? '50m focus done — take a 10m break!' : 'Break over — back to active recall!');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('timerPauseBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remainingSeconds = timerMode === 'focus' ? 50 * 60 : 10 * 60;
+        updateTimerDisplay();
+      });
+
+      // Gym rendering
+      function renderGym() {
+        const container = document.getElementById('gymDaysContainer');
+        container.innerHTML = GYM_DAYS.map((d) => {
+          if (d.rest) {
+            return `
+              <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-4 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-slate-400">${d.day}</div>
+                  <div class="text-sm text-slate-300">${d.focus}</div>
+                </div>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400">Rest</span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-emerald-400">${d.day}</div>
+                  <h3 class="text-sm font-semibold text-white">${d.focus}</h3>
+                </div>
+                <span class="text-xs text-slate-400">${d.exercises.length} lifts</span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${d.exercises.map((ex, i) => {
+                  const weightVal = state.gymWeights[ex.id] || '';
+                  const setButtons = Array.from({ length: ex.sets }, (_, sIdx) => {
+                    const skey = `${ex.id}_s${sIdx}`;
+                    const done = Boolean(state.gymSets[skey]);
+                    return `
+                      <button type="button" data-skey="${skey}" class="set-btn w-10 h-10 rounded-xl text-xs font-bold border transition ${
+                        done
+                          ? 'bg-emerald-400 text-slate-950 border-emerald-300'
+                          : 'bg-slate-950 text-slate-300 border-slate-700 hover:border-slate-500'
+                      }">S${sIdx + 1}</button>
+                    `;
+                  }).join('');
+
+                  return `
+                    <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <div class="text-sm font-medium text-white">${i + 1}. ${ex.name}</div>
+                        <div class="text-xs text-emerald-300 font-mono">${ex.sets} x ${ex.target}</div>
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">${setButtons}</div>
+                        <input type="text" data-wkey="${ex.id}" value="${weightVal.replace(/"/g, '&quot;')}"
+                          placeholder="kg / notes"
+                          class="weight-input w-28 px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.set-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.skey;
+            state.gymSets[key] = !state.gymSets[key];
+            saveState();
+            renderGym();
+          });
+        });
+
+        container.querySelectorAll('.weight-input').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            state.gymWeights[inp.dataset.wkey] = inp.value.trim();
+            saveState();
+            showToast('Weight log saved');
+          });
+        });
+      }
+
+      // Gear & Notes rendering
+      function renderGear() {
+        const list = document.getElementById('gearList');
+        list.innerHTML = GEAR_ITEMS.map((g) => {
+          const checked = Boolean(state.checkedGear[g.id]);
+          const tagColor = g.tag.startsWith('Keep')
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : g.tag.startsWith('GP')
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+
+          return `
+            <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
+              checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+            }">
+              <input type="checkbox" data-gkey="${g.id}" ${checked ? 'checked' : ''}
+                class="gear-check mt-0.5 w-5 h-5 rounded accent-emerald-400 shrink-0 cursor-pointer" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-white ${checked ? 'line-through text-slate-400' : ''}">${g.name}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-md border ${tagColor}">${g.tag}</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${g.note}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.gear-check').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            state.checkedGear[cb.dataset.gkey] = cb.checked;
+            saveState();
+            renderGear();
+          });
+        });
+      }
+
+      // Copy All to Clipboard (iframe-safe fallback)
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast('Copied full 2027 plan')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied full 2027 plan');
+        } catch {
+          showToast('Copy failed — select manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('copyAllBtn').addEventListener('click', () => {
+        const lines = ['2027 SELF-IMPROVEMENT PLAN', '', 'DAILY WEEKDAY PLAN (2027)'];
+        SCHEDULE_BLOCKS.forEach((b) => {
+          const t = b.exactOnly ? `${b.start}        ` : `${b.start} - ${b.end}`;
+          lines.push(`${t} | ${b.label}`);
+        });
+
+        lines.push('', '2027 PHASE 1 — 7-DAY MEAL PLAN (~2,800 kcal/day)');
+        Object.entries(MEAL_PLAN).forEach(([day, items]) => {
+          lines.push(`${day}: ` + items.map((i) => `${i.slot}: ${i.text}`).join(' | '));
+        });
+
+        lines.push('', '2027 DAILY 2-HOUR REVISION PLAN (16:15 - 18:15)');
+        Object.values(REVISION_PLAN).forEach((p) => {
+          lines.push(`${p.title}: ` + p.blocks.map((b) => `${b.time} ${b.subject}`).join(', '));
+        });
+
+        lines.push('', '2027 4-DAY GYM PLAN (Mon / Thu / Fri / Sun)');
+        GYM_DAYS.forEach((d) => {
+          if (d.rest) {
+            lines.push(`${d.day} — ${d.focus}`);
+          } else {
+            lines.push(`${d.day} — ${d.focus}`);
+            d.exercises.forEach((e, idx) => lines.push(`  ${idx + 1}. ${e.name}: ${e.sets} sets x ${e.target}`));
+          }
+        });
+
+        copyTextToClipboard(lines.join('\n'));
+      });
+
+      document.getElementById('resetChecksBtn').addEventListener('click', () => {
+        state.checkedMeals = {};
+        state.gymSets = {};
+        state.checkedGear = {};
+        saveState();
+        renderMeals();
+        renderGym();
+        renderGear();
+        showToast('All checkboxes reset');
+      });
+
+      // Init
+      setActiveTab(state.activeTab);
+      renderSchedule();
+      renderMeals();
+      renderRevision();
+      updateTimerDisplay();
+      renderGym();
+      renderGear();
+
+      // Keep live clock indicator fresh
+      setInterval(() => {
+        if (!state.previewMode) renderSchedule();
+      }, 30000);
+    })();
+  </script>
+</body>
+</html>
