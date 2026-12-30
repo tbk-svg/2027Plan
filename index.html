@@ -60,7 +60,7 @@
         <button data-tab="meals" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Meals</button>
         <button data-tab="revision" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Revision</button>
         <button data-tab="gym" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Gym</button>
-        <button data-tab="gear" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Gear &amp; Notes</button>
+        <button data-tab="products" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">Products</button>
       </nav>
 
       <!-- Live / Preview Time Badge -->
@@ -186,13 +186,13 @@
       <div id="gymDaysContainer" class="space-y-3"></div>
     </section>
 
-    <!-- 5. GEAR & NOTES TAB -->
-    <section id="tab-gear" class="tab-panel hidden space-y-3">
+    <!-- 5. PRODUCTS TAB -->
+    <section id="tab-products" class="tab-panel hidden space-y-3">
       <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold text-white">Gear, Supplements &amp; Basket Watch-Outs</h2>
-            <p class="text-xs text-slate-400">Quick reference from your Amazon UK checks</p>
+            <h2 class="text-sm font-semibold text-white">Products Checklist</h2>
+            <p class="text-xs text-slate-400">Hair, skin, grooming, supplements &amp; vitamins</p>
           </div>
           <div class="flex items-center gap-2">
             <button id="copyAllBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-semibold transition">Copy All</button>
@@ -200,7 +200,7 @@
           </div>
         </div>
 
-        <div id="gearList" class="space-y-2"></div>
+        <div id="productsList" class="space-y-4"></div>
       </div>
 
       <!-- Safety & GP Reminders -->
@@ -208,8 +208,8 @@
         <h3 class="text-sm font-semibold text-amber-200">Calm &amp; Safety Reminders</h3>
         <ul class="text-xs text-amber-100/90 space-y-1.5 list-disc pl-4">
           <li><strong>Vitamin D3 &amp; Zinc:</strong> Double-check high-strength daily doses (e.g., 4,000 IU D3, 25 mg Zinc) with a GP or pharmacist before long-term daily use.</li>
-          <li><strong>Minoxidil &amp; Dermaroller:</strong> Hold off unless cleared by a doctor/GP; avoid microneedling over irritated or broken skin.</li>
-          <li><strong>Skin Barrier:</strong> Introduce actives slowly; don&apos;t over-strip with multiple cleansers at once.</li>
+          <li><strong>Minoxidil:</strong> Hold off unless cleared by a doctor/GP; avoid applying over irritated or broken skin.</li>
+          <li><strong>Skin Barrier:</strong> Introduce actives like BHA/salicylic acid slowly; don&apos;t over-strip with multiple cleansers at once.</li>
         </ul>
       </div>
     </section>
@@ -234,9 +234,9 @@
         <span>🏋️</span>
         <span>Gym</span>
       </button>
-      <button data-tab="mobile-gear" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
+      <button data-tab="mobile-products" class="m-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-medium transition">
         <span>🧴</span>
-        <span>Gear</span>
+        <span>Products</span>
       </button>
     </div>
   </nav>
@@ -271,9 +271,9 @@
           { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
           { slot: 'Snack', text: 'Protein bar' },
           { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
-          { slot: 'Snack', text: 'Trail Mix' },
+          { slot: '16:00 Snack', text: 'Trail Mix' },
           { slot: '19:30 Dinner', text: 'Chicken thighs, rice, olive oil, veg' },
-          { slot: '20:45 Top-Up', text: 'Whole milk + banana' }
+          { slot: '20:45 Top-Up', text: 'Whole milk + Apple' }
         ],
         Tue: [
           { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
@@ -281,7 +281,7 @@
           { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
           { slot: '16:00 Snack', text: 'Granola' },
           { slot: '19:30 Dinner', text: 'Beef mince pasta (tomato sauce + cheese)' },
-          { slot: '20:45 Top-Up', text: 'Banana + glass of milk' }
+          { slot: '20:45 Top-Up', text: 'Apple + glass of milk' }
         ],
         Wed: [
           { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
@@ -289,7 +289,7 @@
           { slot: 'Lunch', text: 'School lunch (flex evening top-up if light/heavy)' },
           { slot: '16:00 Snack', text: 'Avocado' },
           { slot: '19:30 Dinner', text: 'Salmon (or fish fillets), roast potatoes, buttered veg' },
-          { slot: '20:45 Top-Up', text: 'Protein cereal / Cereal bowl with milk' }
+          { slot: '20:45 Top-Up', text: 'Protein cereal / Cereal bowl with whole milk' }
         ],
         Thu: [
           { slot: 'Breakfast', text: '2 slices toast + PB (1.5-2 tbsp) + 300-350ml whole milk + 1 scoop protein powder' },
@@ -321,7 +321,7 @@
           { slot: 'Lunch', text: 'Equivalent lunch (flex evening top-up if light/heavy)' },
           { slot: 'Afternoon Snack', text: 'Toast with jam + yogurt' },
           { slot: 'Dinner', text: 'Roast dinner (meat/veg roast, potatoes, gravy, Yorkshire pudding)' },
-          { slot: 'Evening Top-Up', text: 'Whole milk + banana' }
+          { slot: 'Evening Top-Up', text: 'Whole milk + Apple' }
         ]
       };
 
@@ -428,16 +428,50 @@
         }
       ];
 
-      const GEAR_ITEMS = [
-        { id: 'g1', name: 'CeraVe Moisturising Cream (454g)', tag: 'Keep · Thin layer', note: 'Rich cream; great value—use lightly on face or for dry patches/body.' },
-        { id: 'g2', name: 'Sularpek 9-Pack Eyebrow Razors', tag: 'Keep', note: 'Tidy stray hairs & between brows without over-shaping.' },
-        { id: 'g3', name: 'CeraVe Blemish Control Cleanser (236ml)', tag: 'Keep · 3-4x/wk', note: 'Salicylic acid for clogged pores; skip duplicate clay cleanser to protect barrier.' },
-        { id: 'g4', name: 'Neutrogena Norwegian Formula SPF 20 Lip Balm', tag: 'Keep', note: 'Daytime lip care; consider a separate facial SPF 30/50.' },
-        { id: 'g5', name: 'Bulk Pure Whey Protein (Vanilla, 1kg)', tag: 'Keep', note: 'Easy daily protein anchor at breakfast.' },
-        { id: 'g6', name: 'Nutrition Geeks Omega-3', tag: 'Keep', note: 'Supports focus, brain health, and joint recovery.' },
-        { id: 'g7', name: 'Nutrition Geeks Magnesium Glycinate', tag: 'Keep · Evening', note: 'Helps wind-down, muscle recovery, and sleep quality.' },
-        { id: 'g8', name: 'Vitamin D3 4000 IU + K2 & Zinc 25mg', tag: 'GP Check', note: 'High-strength daily doses—confirm with a GP/pharmacist first.' },
-        { id: 'g9', name: 'Sons Minoxidil 5% + Dermaroller', tag: 'Hold', note: 'Hold off unless cleared by a doctor/GP; avoid needling over irritation.' }
+      // Updated Products list grouped by category
+      const PRODUCT_CATEGORIES = [
+        {
+          category: 'Hair',
+          items: [
+            { id: 'p_mousse', name: 'Volumising mousse', tag: 'Keep', note: 'Apply to damp hair before blow-drying for root lift.' },
+            { id: 'p_clay', name: 'Matte clay', tag: 'Keep', note: 'Natural texture and hold without greasy shine.' },
+            { id: 'p_hairspray', name: 'Strong hold matte hairspray', tag: 'Keep', note: 'Locks style in place for school and gym days.' }
+          ]
+        },
+        {
+          category: 'Skin & Face',
+          items: [
+            { id: 'p_cleanser', name: 'Gentle cleanser', tag: 'Keep · Daily', note: 'For overall skin health & pores (e.g., CeraVe).' },
+            { id: 'p_spf', name: 'Daily SPF moisturiser', tag: 'Keep · AM', note: 'SPF 30–50 for morning protection.' },
+            { id: 'p_night', name: 'Night-time moisturiser', tag: 'Keep · PM', note: 'Plain moisturiser with no SPF before bed.' },
+            { id: 'p_bha', name: 'Pore-unclogging treatment (2% Salicylic Acid / BHA)', tag: 'Keep · 3-4x/wk', note: 'Helps clear clogged pores without over-stripping.' },
+            { id: 'p_eye', name: 'Caffeine moisturiser', tag: 'Keep · AM', note: 'For under-eye puffiness and eye bags.' },
+            { id: 'p_lip', name: 'Lip balm', tag: 'Keep', note: 'Daytime lip care (SPF 20+ if outdoors).' }
+          ]
+        },
+        {
+          category: 'Grooming & Facial Hair',
+          items: [
+            { id: 'p_razor', name: 'Eyebrow razor', tag: 'Keep', note: 'Tidy stray hairs & between brows without over-shaping.' },
+            { id: 'p_minox', name: 'Minoxidil', tag: 'Hold · GP Check', note: 'For facial hair — hold off unless cleared by a doctor/GP.' }
+          ]
+        },
+        {
+          category: 'Weight Gain & Muscle Supplements',
+          items: [
+            { id: 'p_whey', name: 'Whey protein powder', tag: 'Keep', note: '1 scoop daily in breakfast milk/shake.' },
+            { id: 'p_creatine', name: 'Creatine monohydrate (3–5g daily)', tag: 'Keep · Daily', note: '1 scoop daily for strength, reps & lean muscle.' }
+          ]
+        },
+        {
+          category: 'Vitamins & Health Extras',
+          items: [
+            { id: 'p_vitd', name: 'Vitamin D3 (1,000–2,000 IU daily)', tag: 'GP Check', note: 'Key for UK autumn–spring; check high doses with GP.' },
+            { id: 'p_mag', name: 'Magnesium (300–400mg glycinate or citrate)', tag: 'Keep · PM', note: 'Before bed for muscle recovery and deeper sleep.' },
+            { id: 'p_omega', name: 'Omega-3 / Fish oil', tag: 'Keep', note: 'Supports focus, joints, and recovery.' },
+            { id: 'p_zinc', name: 'Zinc (10–15mg daily, or via multivitamin)', tag: 'GP Check', note: 'Supports immunity, skin repair & recovery.' }
+          ]
+        }
       ];
 
       const DEFAULT_STATE = {
@@ -449,14 +483,17 @@
         checkedMeals: {},
         gymSets: {},
         gymWeights: {},
-        checkedGear: {}
+        checkedProducts: {}
       };
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(DEFAULT_STATE);
-          return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          // Migrate old 'gear' tab to 'products' cleanly
+          if (parsed.activeTab === 'gear') parsed.activeTab = 'products';
+          return { ...structuredClone(DEFAULT_STATE), ...parsed };
         } catch {
           return structuredClone(DEFAULT_STATE);
         }
@@ -878,39 +915,46 @@
         });
       }
 
-      // Gear & Notes rendering
-      function renderGear() {
-        const list = document.getElementById('gearList');
-        list.innerHTML = GEAR_ITEMS.map((g) => {
-          const checked = Boolean(state.checkedGear[g.id]);
-          const tagColor = g.tag.startsWith('Keep')
-            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-            : g.tag.startsWith('GP')
-            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-            : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      // Products rendering
+      function renderProducts() {
+        const list = document.getElementById('productsList');
+        list.innerHTML = PRODUCT_CATEGORIES.map((group) => `
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-300 px-0.5">${group.category}</h3>
+            <div class="space-y-2">
+              ${group.items.map((p) => {
+                const checked = Boolean(state.checkedProducts[p.id]);
+                const tagColor = p.tag.startsWith('Keep')
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                  : p.tag.startsWith('GP')
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                  : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
 
-          return `
-            <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
-              checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
-            }">
-              <input type="checkbox" data-gkey="${g.id}" ${checked ? 'checked' : ''}
-                class="gear-check mt-0.5 w-5 h-5 rounded accent-emerald-400 shrink-0 cursor-pointer" />
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-white ${checked ? 'line-through text-slate-400' : ''}">${g.name}</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-md border ${tagColor}">${g.tag}</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-0.5">${g.note}</p>
-              </div>
-            </label>
-          `;
-        }).join('');
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
+                    checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                  }">
+                    <input type="checkbox" data-pkey="${p.id}" ${checked ? 'checked' : ''}
+                      class="product-check mt-0.5 w-5 h-5 rounded accent-emerald-400 shrink-0 cursor-pointer" />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-semibold text-white ${checked ? 'line-through text-slate-400' : ''}">${p.name}</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-md border ${tagColor}">${p.tag}</span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-0.5">${p.note}</p>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
 
-        list.querySelectorAll('.gear-check').forEach((cb) => {
+        list.querySelectorAll('.product-check').forEach((cb) => {
           cb.addEventListener('change', () => {
-            state.checkedGear[cb.dataset.gkey] = cb.checked;
+            state.checkedProducts[cb.dataset.pkey] = cb.checked;
             saveState();
-            renderGear();
+            renderProducts();
           });
         });
       }
@@ -967,17 +1011,23 @@
           }
         });
 
+        lines.push('', 'PRODUCTS CHECKLIST');
+        PRODUCT_CATEGORIES.forEach((group) => {
+          lines.push(`${group.category}:`);
+          group.items.forEach((p) => lines.push(`  - ${p.name} (${p.tag})`));
+        });
+
         copyTextToClipboard(lines.join('\n'));
       });
 
       document.getElementById('resetChecksBtn').addEventListener('click', () => {
         state.checkedMeals = {};
         state.gymSets = {};
-        state.checkedGear = {};
+        state.checkedProducts = {};
         saveState();
         renderMeals();
         renderGym();
-        renderGear();
+        renderProducts();
         showToast('All checkboxes reset');
       });
 
@@ -988,7 +1038,7 @@
       renderRevision();
       updateTimerDisplay();
       renderGym();
-      renderGear();
+      renderProducts();
 
       // Keep live clock indicator fresh
       setInterval(() => {
